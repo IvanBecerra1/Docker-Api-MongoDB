@@ -1,0 +1,25 @@
+version: "3.9"
+services: 
+  api_back:
+    build: . #indica que se va utilizar el codigo fuente de la url '/.'
+    ports: #el puerto a mapear <alfrintion:contenedor>
+      - "4000:3000"
+    links: #nombre del contenedor que se va mapear, sin comillas.
+      - api_mongo_db
+  api_mongo_db:
+    image: mongo #imagen que va utilizar
+    ports: 
+      - "27027:27017"
+    environment: #variables de entorno
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=root
+    volumes:
+      - mongo-data:/data/db #ruta donde se guarda por default mongo
+      #- <volumenes_2> :...
+      #otros ejemplso
+      #mysql => /var/lib/mysql
+      # postgres => /var/lib/postgresql/data
+#definir volumenes
+volumes:
+  mongo-data: #no hace falta ningun tipo de dato. Docker se encarga que hacer
+  #- <volumenes_2>: 
